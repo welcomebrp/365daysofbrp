@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Days Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .date-range {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .progress-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            height: 40px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2e7d32;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .motivational-message {
+            text-align: center;
+            font-size: 1.1em;
+            margin-top: 10px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .day-box {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .day-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .day-box.completed {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-color: #4caf50;
+            color: #2e7d32;
+            animation: completedPulse 0.5s ease;
+        }
+
+        @keyframes completedPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .day-box.today {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-color: #ff9800;
+            border-width: 3px;
+            box-shadow: 0 0 20px rgba(255, 152, 0, 0.6);
+            animation: todayPulse 2s infinite;
+        }
+
+        @keyframes todayPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 152, 0, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(255, 152, 0, 0.9); }
+        }
+
+        .day-box.future {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .remaining-days {
+            color: #e74c3c;
+            font-size: 2.8em !important;
+        }
+
+        .remaining-label {
+            color: #c0392b !important;
+            font-weight: 600 !important;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+                gap: 6px;
+            }
+
+            .day-box {
+                font-size: 0.75em;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>365 Days Tracker</h1>
+        <p class="subtitle">Track your progress, one day at a time</p>
+        <p class="date-range">November 26, 2025 → November 26, 2026</p>
+        
+        <div class="progress-section">
+            <div class="progress-title">🎯 Your Journey to Success</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%">
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+            <div class="progress-text" id="progressText">0 of 365 days completed</div>
+            <div class="motivational-message" id="motivationalMessage">Every journey begins with a single step! 🚀</div>
+        </div>
+        
+        <div class="grid" id="daysGrid"></div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="completedDays">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number remaining-days" id="remainingDays">365</div>
+                <div class="stat-label remaining-label">Days Remaining</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="currentDay">1</div>
+                <div class="stat-label">Current Day</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="daysUntilGoal">365</div>
+                <div class="stat-label">Days Until Goal</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const daysGrid = document.getElementById('daysGrid');
+        const completedDaysEl = document.getElementById('completedDays');
+        const remainingDaysEl = document.getElementById('remainingDays');
+        const currentDayEl = document.getElementById('currentDay');
+        const daysUntilGoalEl = document.getElementById('daysUntilGoal');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressText = document.getElementById('progressText');
+        const motivationalMessage = document.getElementById('motivationalMessage');
+
+        // Set custom date range: November 26, 2025 to November 26, 2026
+        const startDate = new Date('2025-11-26');
+        const endDate = new Date('2026-11-26');
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        startDate.setHours(0, 0, 0, 0);
+        endDate.setHours(0, 0, 0, 0);
+
+        // Calculate current day (1-365)
+        let currentDay = 0;
+        if (today >= startDate && today <= endDate) {
+            const diffTime = today - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            currentDay = Math.min(diffDays, 365);
+        } else if (today < startDate) {
+            currentDay = 0; // Journey hasn't started yet
+        } else {
+            currentDay = 365; // Journey completed
+        }
+
+        // Calculate days until goal
+        let daysUntilGoal = 0;
+        if (today < endDate) {
+            const diffTime = endDate - today;
+            daysUntilGoal = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        // Load saved data from localStorage
+        let completedDays = JSON.parse(localStorage.getItem('completedDays')) || [];
+
+        // Motivational messages based on progress
+        const motivationalMessages = [
+            { min: 0, max: 10, msg: "Every journey begins with a single step! 🚀" },
+            { min: 11, max: 30, msg: "You're building momentum! Keep going! 💪" },
+            { min: 31, max: 60, msg: "You're forming great habits! 🌟" },
+            { min: 61, max: 100, msg: "Over 100 days! You're unstoppable! 🔥" },
+            { min: 101, max: 180, msg: "You're past the halfway point! Amazing! 🎉" },
+            { min: 181, max: 250, msg: "You're in the final stretch! Keep pushing! ⚡" },
+            { min: 251, max: 320, msg: "Almost there! Your dedication is inspiring! 🌈" },
+            { min: 321, max: 365, msg: "You're so close! Finish strong! 🏆" }
+        ];
+
+        function getMotivationalMessage(completed) {
+            for (let msg of motivationalMessages) {
+                if (completed >= msg.min && completed <= msg.max) {
+                    return msg.msg;
+                }
+            }
+            return "You're doing amazing! Keep it up! ✨";
+        }
+
+        // Create 365 boxes
+        for (let i = 1; i <= 365; i++) {
+            const box = document.createElement('div');
+            box.className = 'day-box';
+            box.textContent = i;
+            box.dataset.day = i;
+
+            // Mark as today
+            if (i === currentDay) {
+                box.classList.add('today');
+            }
+
+            // Mark future days
+            if (i > currentDay) {
+                box.classList.add('future');
+            }
+
+            // Mark as completed if saved
+            if (completedDays.includes(i)) {
+                box.classList.add('completed');
+            }
+
+            // Add click event to toggle completion
+            box.addEventListener('click', function() {
+                if (i <= currentDay && !this.classList.contains('future')) {
+                    if (this.classList.contains('completed')) {
+                        this.classList.remove('completed');
+                        completedDays = completedDays.filter(day => day !== i);
+                    } else {
+                        this.classList.add('completed');
+                        completedDays.push(i);
+                    }
+                    saveProgress();
+                    updateStats();
+                }
+            });
+
+            daysGrid.appendChild(box);
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('completedDays', JSON.stringify(completedDays));
+        }
+
+        // Update statistics and progress
+        function updateStats() {
+            const completed = completedDays.length;
+            const remaining = 365 - completed;
+            const percentage = Math.round((completed / 365) * 100);
+            
+            // Update stats
+            completedDaysEl.textContent = completed;
+            remainingDaysEl.textContent = remaining;
+            currentDayEl.textContent = currentDay || 'Not Started';
+            daysUntilGoalEl.textContent = daysUntilGoal;
+            
+            // Update progress bar
+            progressBar.style.width = percentage + '%';
+            progressPercent.textContent = percentage + '%';
+            progressText.textContent = `${completed} of 365 days completed`;
+            
+            // Update motivational message
+            motivationalMessage.textContent = getMotivationalMessage(completed);
+        }
+
+        // Initialize stats
+        updateStats();
+    </script>
+</body>
+</html>
+
